@@ -4,9 +4,9 @@ import { Briefcase, Calendar, MapPin, Building } from 'lucide-react';
 export default function ExperienceSection() {
   const experiences = [
     {
-      role: 'Full Stack Development Intern',
-      company: 'Pantech AI',
-      period: 'Feb 2025 – May 2025',
+      role: 'Full Stack Web Development Intern',
+      company: 'Pantech Solutions (Pantech Prolabs India Pvt Ltd)',
+      period: '30 Days Internship (Issued Jan 18, 2026)',
       type: 'Remote',
       points: [
         'Developed full stack web applications utilizing modern frontend and backend frameworks.',

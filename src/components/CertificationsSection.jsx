@@ -144,18 +144,18 @@ export default function CertificationsSection() {
       skillsCovered: ['Intelligent Agent Architecture', 'Kaushalya Tech Training', 'AI Systems Design', 'Rule Engines'],
       description: "Certificate of Appreciation from AIT Dept of Computer Science & Engineering in association with Kaushalya Technical Training Services for completing the Add-On Course on Intelligent Agent Systems."
     },
-    // 11. Pantech AI Full Stack
+    // 11. Pantech Full Stack Internship
     {
       id: 'cert-pantech',
-      title: 'Full Stack Development Certification',
-      organization: 'Pantech AI',
+      title: 'Internship on Full Stack Web Development (30 Days)',
+      organization: 'Pantech Solutions (Pantech Prolabs India Pvt Ltd)',
       type: 'industry_course',
-      badgeLabel: 'Full Stack Certification',
-      date: 'May 2025',
+      badgeLabel: 'Pantech Internship Credential',
+      date: 'Jan 18, 2026',
       image: '/images/cert_fullstack.jpg',
-      credentialId: 'PAI-FS-2025-884',
-      skillsCovered: ['ReactJS', 'NodeJS', 'Express', 'REST API Architecture', 'Database Flow'],
-      description: 'Comprehensive certification verifying practical full stack engineering capabilities, RESTful service creation, and client-server architecture.'
+      credentialId: 'CIN NO: 702613',
+      skillsCovered: ['Full Stack Development', 'ReactJS', 'NodeJS & Express', 'Database Architecture', '30-Day Internship'],
+      description: 'Official Certificate of Internship awarded by Pantech Prolabs India Pvt Ltd / Pantech Solutions upon successful completion of the 30-Day Internship on Full Stack Web Development.'
     },
 
     // 12. EPOCH '26 Hackathon

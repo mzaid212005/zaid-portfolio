@@ -23,10 +23,11 @@ export default function ContactSection() {
     const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+    const web3Key = import.meta.env.VITE_WEB3FORMS_KEY;
 
     try {
       if (serviceId && templateId && publicKey) {
-        // Send using configured EmailJS
+        // Option 1: EmailJS
         await emailjs.send(
           serviceId,
           templateId,
@@ -40,8 +41,28 @@ export default function ContactSection() {
           },
           publicKey
         );
+      } else if (web3Key) {
+        // Option 2: Web3Forms
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            access_key: web3Key,
+            name: formData.name,
+            email: formData.email,
+            subject: `[Portfolio Transmission] ${formData.subject}`,
+            message: formData.message,
+          })
+        });
+        const data = await res.json();
+        if (!data.success) {
+          throw new Error(data.message || 'Web3Forms transmission failed.');
+        }
       } else {
-        // Direct email sending via FormSubmit endpoint to mzaid212005@gmail.com
+        // Option 3: FormSubmit direct endpoint
         const res = await fetch('https://formsubmit.co/ajax/mzaid212005@gmail.com', {
           method: 'POST',
           headers: {
@@ -59,8 +80,8 @@ export default function ContactSection() {
         });
 
         const data = await res.json();
-        if (!res.ok && data.success !== 'true') {
-          throw new Error(data.message || 'Failed to transmit message.');
+        if (!res.ok || data.success === 'false') {
+          throw new Error(data.message || 'FormSubmit transmission failed.');
         }
       }
 
@@ -76,7 +97,7 @@ export default function ContactSection() {
       console.error('Transmission failed:', error);
       setIsSubmitting(false);
       setErrorMessage(
-        error?.text || error?.message || 'Transmission failed. Please try again or email directly to mzaid212005@gmail.com.'
+        error?.text || error?.message || 'Transmission failed. Please check your spam folder or email directly to mzaid212005@gmail.com.'
       );
     }
   };

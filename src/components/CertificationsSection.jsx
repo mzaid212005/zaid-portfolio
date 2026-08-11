@@ -152,7 +152,7 @@ export default function CertificationsSection() {
       type: 'industry_course',
       badgeLabel: 'Pantech Internship Credential',
       date: 'Jan 18, 2026',
-      image: '/images/cert_fullstack.jpg',
+      image: '/images/cert_pantech_internship_2026.jpg',
       credentialId: 'CIN NO: 702613',
       skillsCovered: ['Full Stack Development', 'ReactJS', 'NodeJS & Express', 'Database Architecture', '30-Day Internship'],
       description: 'Official Certificate of Internship awarded by Pantech Prolabs India Pvt Ltd / Pantech Solutions upon successful completion of the 30-Day Internship on Full Stack Web Development.'

@@ -1,22 +1,69 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle2, Radio, Satellite, Rocket } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle2, Radio, Satellite, Rocket, AlertCircle } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
 import confetti from 'canvas-confetti';
+import emailjs from '@emailjs/browser';
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+    if (errorMessage) setErrorMessage('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setErrorMessage('');
 
-    setTimeout(() => {
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    try {
+      if (serviceId && templateId && publicKey) {
+        // Send using configured EmailJS
+        await emailjs.send(
+          serviceId,
+          templateId,
+          {
+            from_name: formData.name,
+            from_email: formData.email,
+            reply_to: formData.email,
+            to_email: 'mzaid212005@gmail.com',
+            subject: formData.subject,
+            message: formData.message,
+          },
+          publicKey
+        );
+      } else {
+        // Direct email sending via FormSubmit endpoint to mzaid212005@gmail.com
+        const res = await fetch('https://formsubmit.co/ajax/mzaid212005@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name: formData.name,
+            email: formData.email,
+            _replyto: formData.email,
+            _subject: `[Portfolio Transmission] ${formData.subject}`,
+            message: formData.message,
+            _template: 'table'
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok && data.success !== 'true') {
+          throw new Error(data.message || 'Failed to transmit message.');
+        }
+      }
+
       setIsSubmitting(false);
       setIsSubmitted(true);
       confetti({
@@ -25,7 +72,13 @@ export default function ContactSection() {
         origin: { y: 0.6 }
       });
       setFormData({ name: '', email: '', subject: '', message: '' });
-    }, 1200);
+    } catch (error) {
+      console.error('Transmission failed:', error);
+      setIsSubmitting(false);
+      setErrorMessage(
+        error?.text || error?.message || 'Transmission failed. Please try again or email directly to mzaid212005@gmail.com.'
+      );
+    }
   };
 
   return (
@@ -116,6 +169,13 @@ export default function ContactSection() {
                 Transmit Message
               </h3>
             </div>
+
+            {errorMessage && (
+              <div style={{ padding: '0.75rem 1rem', background: 'rgba(255, 77, 77, 0.1)', border: '1px solid rgba(255, 77, 77, 0.3)', borderRadius: 'var(--radius-md)', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#ff6666', fontSize: '0.85rem' }}>
+                <AlertCircle size={18} style={{ flexShrink: 0 }} />
+                <span>{errorMessage}</span>
+              </div>
+            )}
 
             {isSubmitted ? (
               <div style={{ padding: '2rem', textAlign: 'center', background: 'rgba(0, 245, 160, 0.08)', borderRadius: 'var(--radius-md)', border: '1px solid rgba(0, 245, 160, 0.3)' }}>

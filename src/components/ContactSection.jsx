@@ -23,7 +23,7 @@ export default function ContactSection() {
     const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-    const web3Key = import.meta.env.VITE_WEB3FORMS_KEY;
+    const web3Key = import.meta.env.VITE_WEB3FORMS_KEY || '638de8a6-3219-4e5c-8b2b-c0d44148342d';
 
     try {
       if (serviceId && templateId && publicKey) {
